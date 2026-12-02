@@ -172,5 +172,5 @@ function refusalReport(dir: string, root: 'game' | 'app', caps: DossierCaps, err
     `main.ts: no dossier.json written: buildDossier refuses this entry (${found.length === 1 ? '1 reason' : `${found.length} reasons`}):`,
     ...found.map((line) => `  ${line}`),
     `(buildDossier stopped at the first it met: ${err.message})`,
-  ].join('\\n');
+  ].join('\n');
 }
