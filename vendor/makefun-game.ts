@@ -100,6 +100,7 @@ export const INDEX_HTML_MAX_BYTES = 1024 * 1024;
 export const GAME_PATH_MAX_BYTES = 1000;
 /** How many vendored files the Game block lists by path before it counts the rest. */
 const VENDORED_LISTED = 24;
+
 /** The extensions a source file has (lowercase; matched case-insensitively). */
 export const SOURCE_EXTENSIONS = ['html', 'js', 'mjs', 'css', 'glsl', 'vert', 'frag', 'wgsl', 'json'] as const;
 /** The names a generated file has: not source, whatever its extension. */
@@ -172,6 +173,7 @@ export interface DossierCaps {
   game_max_bytes?: number;
   game_path_max_bytes?: number;
 }
+
 // ---------------------------------------------------------------- bytes
 
 const utf8 = new TextDecoder('utf-8');
@@ -323,6 +325,7 @@ function readIndexHtml(gameDir: string, tree: GameTree): Uint8Array {
     throw new DossierError(`buildDossier: game/index.html: cannot be read (${(err as Error).message})`);
   }
 }
+
 // ---------------------------------------------------------------- the page
 
 /** One <script> of a page. */
@@ -516,6 +519,7 @@ export function htmlFacts(html: string): HtmlFacts {
   }
   return { scripts, links, resources, importMaps };
 }
+
 /** A page's import map: its imports and scopes, each a specifier to a reference; a null value blocks its specifier. */
 export interface ImportMap {
   imports: Record<string, string | null>;
@@ -682,6 +686,7 @@ function resolveSpecifier(specifier: string, from: string, map: ImportMap | null
   if (!match.found || match.value === null || !isRelativeRef(match.value)) return null;
   return resolveGamePath(match.value, INDEX_HTML);
 }
+
 // ---------------------------------------------------------------- static imports
 
 /** What a lexical scan of a module's text is doing, character by character. */
@@ -857,6 +862,7 @@ export function sourceImports(source: string): string[] {
   }
   return out;
 }
+
 /** A source file of a game: its path under game/ and its bytes. */
 export interface GameSource {
   path: string;
@@ -967,6 +973,7 @@ export function canonicalJson(value: unknown): string {
   }
   throw new TypeError(`canonicalJson: a ${typeof value} has no JSON form`);
 }
+
 // ---------------------------------------------------------------- the dossier
 
 const PNG_MAGIC = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
@@ -1056,6 +1063,7 @@ function sourceHead(heading: string, code: { norm: Uint8Array; text: string; fen
   const head = lines.slice(0, best).map((l) => `${l}\n`).join('');
   return `${heading}${open}${head}${close}${note(best)}${tail(code.norm.length - rawEnd)}`;
 }
+
 /**
  * The dossier (makefun/dossier/v1, contracts/dossier.ts) of an entry directory, as canonical JSON bytes:
  * `dir/game/`'s sources and `dir/screenshots/`'s PNG and JPEG files (names starting with '.' skipped). `images` are
